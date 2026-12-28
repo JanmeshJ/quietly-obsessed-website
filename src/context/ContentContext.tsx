@@ -1,21 +1,37 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { STARTER_CONTENT } from '../data/content';
 import type { Drop, PortfolioContent, VideoWork } from '../types/content';
 
-const STORAGE_KEY = 'qo-portfolio-v2';
+// Saved only after an edit in Manage, so visitors always get the latest content.
+const STORAGE_KEY = 'qo-portfolio-v3';
+// The old key held a full copy for every visitor, which hid anything added later.
+const OLD_STORAGE_KEY = 'qo-portfolio-v2';
+
+function readSaved(key: string): PortfolioContent | null {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PortfolioContent;
+    return Array.isArray(parsed.videos) && Array.isArray(parsed.drops) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+// Keeps entries that exist only in the old copy (added through Manage).
+function addOwnEntries<T extends { id: string }>(old: T[], current: T[]): T[] {
+  return [...old.filter((o) => !current.some((c) => c.id === o.id)), ...current];
+}
 
 function loadContent(): PortfolioContent {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return STARTER_CONTENT;
-    const parsed = JSON.parse(raw) as PortfolioContent;
-    if (Array.isArray(parsed.videos) && Array.isArray(parsed.drops)) {
-      return parsed;
-    }
-    return STARTER_CONTENT;
-  } catch {
-    return STARTER_CONTENT;
-  }
+  const saved = readSaved(STORAGE_KEY);
+  if (saved) return saved;
+  const old = readSaved(OLD_STORAGE_KEY);
+  if (!old) return STARTER_CONTENT;
+  return {
+    videos: addOwnEntries(old.videos, STARTER_CONTENT.videos),
+    drops: addOwnEntries(old.drops, STARTER_CONTENT.drops),
+  };
 }
 
 interface ContentContextValue {
@@ -46,7 +62,9 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
   const [activeVideo, setActiveVideo] = useState<VideoWork | null>(null);
   const [keywordOpen, setKeywordOpen] = useState(false);
 
+  const loaded = useRef(content);
   useEffect(() => {
+    if (content === loaded.current || content === STARTER_CONTENT) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
     } catch {
@@ -121,6 +139,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
         resetContent: () => {
           try {
             localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(OLD_STORAGE_KEY);
           } catch {
             // ignore
           }

@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/calendar",
+      "destination": "https://subscalendar.vercel.app/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

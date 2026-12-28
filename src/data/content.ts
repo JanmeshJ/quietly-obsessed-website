@@ -103,6 +103,29 @@ export const STARTER_CONTENT: PortfolioContent = {
   ],
   drops: [
     {
+      id: 'drop-subscalendar',
+      slug: 'subscalendar',
+      keyword: 'CALENDAR',
+      title: 'SubsCalendar: see what your subscriptions cost you',
+      summary: 'A free calendar for every renewal, in rupees. No sign-up needed.',
+      category: 'Links',
+      platform: 'Instagram',
+      publishedAt: '2026-12-28',
+      status: 'published',
+      estimatedTime: '1 min',
+      blocks: [
+        {
+          id: 'b-sc-1',
+          type: 'cta',
+          label: 'Free web app',
+          buttonText: 'Open SubsCalendar',
+          url: 'https://subscalendar.vercel.app/',
+          secondaryText:
+            'It opens with sample subscriptions. Use Settings, then Clear all data, to add your own.',
+        },
+      ],
+    },
+    {
       id: 'drop-obsidian',
       slug: 'obsidian-chrome-prompt',
       keyword: 'OBSIDIAN',
