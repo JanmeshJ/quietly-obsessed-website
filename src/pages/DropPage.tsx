@@ -112,7 +112,7 @@ export const DropPage: React.FC = () => {
         </span>
       </div>
 
-      <header className="drop-header">
+      <header className={`drop-header ${appLink ? 'has-character' : ''}`}>
         <div className="drop-kicker">
           <strong>KEYWORD: {drop.keyword}</strong>
           <span>/</span>
@@ -131,17 +131,21 @@ export const DropPage: React.FC = () => {
         <p className="drop-summary">{drop.summary}</p>
 
         {appLink ? (
-          <>
+          <div className="drop-app">
+            {appLink.secondaryText && (
+              <p className="drop-app-note">{appLink.secondaryText}</p>
+            )}
             <a href={appLink.url} className="btn-solid">
               {appLink.buttonText}
               <ArrowUpRight size={15} />
             </a>
-            {appLink.secondaryText && (
-              <p style={{ margin: '14px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                {appLink.secondaryText}
-              </p>
-            )}
-          </>
+            {/* Sits under the button so the raised finger points at it */}
+            <img
+              src="/media/pose-pointing.png"
+              alt="Janmesh pointing at the button"
+              className="drop-app-character"
+            />
+          </div>
         ) : (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button
