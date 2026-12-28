@@ -70,6 +70,9 @@ export const DropPage: React.FC = () => {
   }
 
   const shareUrl = buildDropUrl(drop.slug);
+  // A card that is only one button (an app link) shows that button up top.
+  const onlyBlock = drop.blocks.length === 1 ? drop.blocks[0] : null;
+  const appLink = onlyBlock?.type === 'cta' ? onlyBlock : null;
 
   const copyLink = async () => {
     if (await copyToClipboard(shareUrl)) {
@@ -127,24 +130,38 @@ export const DropPage: React.FC = () => {
         <h1 className="drop-title">{drop.title}</h1>
         <p className="drop-summary">{drop.summary}</p>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <button
-            type="button"
-            className={`btn-solid btn-sm ${copiedDm ? 'btn-copied' : ''}`}
-            onClick={copyDm}
-          >
-            {copiedDm ? <Check size={14} /> : <MessageSquare size={14} />}
-            {copiedDm ? 'DM copied' : 'Copy DM reply'}
-          </button>
-          <button
-            type="button"
-            className={`btn-outline btn-sm ${copiedLink ? 'btn-copied' : ''}`}
-            onClick={copyLink}
-          >
-            {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
-            {copiedLink ? 'Copied' : 'Copy link'}
-          </button>
-        </div>
+        {appLink ? (
+          <>
+            <a href={appLink.url} className="btn-solid">
+              {appLink.buttonText}
+              <ArrowUpRight size={15} />
+            </a>
+            {appLink.secondaryText && (
+              <p style={{ margin: '14px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                {appLink.secondaryText}
+              </p>
+            )}
+          </>
+        ) : (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <button
+              type="button"
+              className={`btn-solid btn-sm ${copiedDm ? 'btn-copied' : ''}`}
+              onClick={copyDm}
+            >
+              {copiedDm ? <Check size={14} /> : <MessageSquare size={14} />}
+              {copiedDm ? 'DM copied' : 'Copy DM reply'}
+            </button>
+            <button
+              type="button"
+              className={`btn-outline btn-sm ${copiedLink ? 'btn-copied' : ''}`}
+              onClick={copyLink}
+            >
+              {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
+              {copiedLink ? 'Copied' : 'Copy link'}
+            </button>
+          </div>
+        )}
       </header>
 
       {(drop.videoUrl || drop.coverUrl) && (
@@ -163,7 +180,7 @@ export const DropPage: React.FC = () => {
         </div>
       )}
 
-      <DropBlocks dropId={drop.id} blocks={drop.blocks} />
+      {!appLink && <DropBlocks dropId={drop.id} blocks={drop.blocks} />}
 
       {(prevDrop || nextDrop) && (
         <nav className="drop-pager" aria-label="Adjacent links">
