@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AmbientParticles } from './components/AmbientParticles';
 import { Header } from './components/Header';
@@ -25,6 +26,7 @@ export const App: React.FC = () => {
         </main>
         <ScreeningModal />
         <KeywordOverlay />
+        <Analytics />
       </BrowserRouter>
     </ContentProvider>
   );
