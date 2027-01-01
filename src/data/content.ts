@@ -103,6 +103,69 @@ export const STARTER_CONTENT: PortfolioContent = {
   ],
   drops: [
     {
+      id: 'drop-vision-board',
+      slug: 'vision-board',
+      keyword: '2027',
+      title: 'Make your own 2027 vision board',
+      summary:
+        'The prompt behind my vision board app, the one that also tracks progress. Add your name, goals and style, then paste it into any AI that can build apps.',
+      category: 'Prompt',
+      platform: 'Instagram',
+      publishedAt: '2027-01-01',
+      status: 'published',
+      coverUrl: '/media/vision-board.jpg',
+      estimatedTime: '5 min',
+      blocks: [
+        {
+          id: 'b-vb-1',
+          type: 'vision-prompt',
+          label: 'Make it yours',
+        },
+        {
+          id: 'b-vb-2',
+          type: 'steps',
+          label: 'If it needs another push',
+          items: [
+            {
+              id: 's-vb-1',
+              title: 'It stopped halfway',
+              detail: 'Long builds can pause, mostly on free plans. Send this as your next message.',
+              snippet:
+                'Continue exactly where you stopped. Do not start again, and do not shorten or remove anything you already built.',
+            },
+            {
+              id: 's-vb-2',
+              title: 'Something is broken',
+              detail: 'Say what you did, what should have happened, and what happened instead.',
+              snippet:
+                'When I [what you did], I expected [what should happen], but [what happened instead]. Find the cause, fix only that, and check that my saved data is still there after a refresh.',
+            },
+            {
+              id: 's-vb-3',
+              title: 'You want your own photos in it',
+              detail: 'Attach them first. Your photos make the biggest difference.',
+              snippet:
+                'I am attaching photos. Use them for these goals: [photo 1 = goal, photo 2 = goal]. Keep faces inside the frame, shrink the files before saving, and keep the "Change photo" button.',
+            },
+            {
+              id: 's-vb-4',
+              title: 'It looks plain',
+              detail: 'This changes only the design, not how the app works.',
+              snippet:
+                'Improve only the design. Make the pictures bigger, give everything more space, use the fonts and colours from my first message, and make my vision board the most beautiful screen. Do not change how anything works.',
+            },
+            {
+              id: 's-vb-5',
+              title: 'You want it on your phone',
+              detail: 'It can sit on your home screen like any other app.',
+              snippet:
+                "Make this app work offline and installable on my phone's home screen. Then give me the simplest free way to put it online, step by step. My data must stay in my browser.",
+            },
+          ],
+        },
+      ],
+    },
+    {
       id: 'drop-subscalendar',
       slug: 'subscalendar',
       keyword: 'CALENDAR',

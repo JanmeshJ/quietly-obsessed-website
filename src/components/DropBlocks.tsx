@@ -13,6 +13,7 @@ import {
   interpolateVariables,
 } from '../utils/clipboard';
 import { loadChecklistState, saveChecklistState } from '../utils/storage';
+import { VisionPrompt } from './VisionPrompt';
 
 function renderPrompt(content: string, values: Record<string, string>) {
   const nodes: React.ReactNode[] = [];
@@ -237,6 +238,9 @@ export const DropBlocks: React.FC<{
       {blocks.map((block) => {
         if (block.type === 'prompt') {
           return <PromptSection key={block.id} block={block} />;
+        }
+        if (block.type === 'vision-prompt') {
+          return <VisionPrompt key={block.id} label={block.label} />;
         }
         if (block.type === 'checklist') {
           return (

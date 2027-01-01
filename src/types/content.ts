@@ -78,6 +78,12 @@ export type DropBlock =
       buttonText: string;
       url: string;
       secondaryText?: string;
+    }
+  | {
+      /** The fill-in form for the 2027 vision board prompt */
+      id: string;
+      type: 'vision-prompt';
+      label: string;
     };
 
 export interface VideoWork {
