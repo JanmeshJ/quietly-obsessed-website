@@ -1595,6 +1595,10 @@ video {
   font-weight: 300;
 }
 
+.drop-summary:last-child {
+  margin-bottom: 0;
+}
+
 .drop-media-preview {
   margin-bottom: 40px;
   border-radius: 2px;

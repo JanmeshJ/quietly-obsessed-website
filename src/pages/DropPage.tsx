@@ -1,22 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Check,
-  Link2,
-  MessageSquare,
-} from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { DropBlocks } from '../components/DropBlocks';
 import { SITE_CONFIG } from '../config/site';
 import { useContent } from '../context/ContentContext';
-import { buildDropUrl, copyToClipboard } from '../utils/clipboard';
 
 export const DropPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { drops, showToast } = useContent();
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [copiedDm, setCopiedDm] = useState(false);
+  const { drops } = useContent();
 
   const drop = useMemo(
     () => drops.find((d) => d.slug === slug),
@@ -69,29 +60,9 @@ export const DropPage: React.FC = () => {
     );
   }
 
-  const shareUrl = buildDropUrl(drop.slug);
   // A card that is only one button (an app link) shows that button up top.
   const onlyBlock = drop.blocks.length === 1 ? drop.blocks[0] : null;
   const appLink = onlyBlock?.type === 'cta' ? onlyBlock : null;
-
-  const copyLink = async () => {
-    if (await copyToClipboard(shareUrl)) {
-      setCopiedLink(true);
-      showToast('Link copied');
-      window.setTimeout(() => setCopiedLink(false), 1800);
-    }
-  };
-
-  const copyDm = async () => {
-    const msg = SITE_CONFIG.dmTemplate
-      .replace('{{keyword}}', drop.keyword)
-      .replace('{{url}}', shareUrl);
-    if (await copyToClipboard(msg)) {
-      setCopiedDm(true);
-      showToast('DM reply copied');
-      window.setTimeout(() => setCopiedDm(false), 1800);
-    }
-  };
 
   return (
     <article className="shell-narrow drop-page">
@@ -130,7 +101,7 @@ export const DropPage: React.FC = () => {
         <h1 className="drop-title">{drop.title}</h1>
         <p className="drop-summary">{drop.summary}</p>
 
-        {appLink ? (
+        {appLink && (
           <div className="drop-app">
             {appLink.secondaryText && (
               <p className="drop-app-note">{appLink.secondaryText}</p>
@@ -145,25 +116,6 @@ export const DropPage: React.FC = () => {
               alt="Janmesh pointing at the button"
               className="drop-app-character"
             />
-          </div>
-        ) : (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              type="button"
-              className={`btn-solid btn-sm ${copiedDm ? 'btn-copied' : ''}`}
-              onClick={copyDm}
-            >
-              {copiedDm ? <Check size={14} /> : <MessageSquare size={14} />}
-              {copiedDm ? 'DM copied' : 'Copy DM reply'}
-            </button>
-            <button
-              type="button"
-              className={`btn-outline btn-sm ${copiedLink ? 'btn-copied' : ''}`}
-              onClick={copyLink}
-            >
-              {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
-              {copiedLink ? 'Copied' : 'Copy link'}
-            </button>
           </div>
         )}
       </header>
